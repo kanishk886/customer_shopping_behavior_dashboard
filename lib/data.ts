@@ -27,8 +27,8 @@ export interface Customer {
 // ─── Raw Data ─────────────────────────────────────────────────────────────────
 
 function parseCSV(): Customer[] {
-  // CSV lives in the original Customer_Shopping_Behavior_Dashboard folder
-  const filePath = 'E:\\Projects\\Customer Shopping Behavior (Analytics Project #1)\\Customer_Shopping_Behavior_Dashboard\\customer_shopping_behavior.csv';
+  // Use relative path for Vercel deployment
+  const filePath = path.join(process.cwd(), 'data', 'customer_shopping_behavior.csv');
   const content = fs.readFileSync(filePath, 'utf-8');
   const lines = content.replace(/\r\n/g, '\n').trim().split('\n');
   lines.shift(); // remove header row

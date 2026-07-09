@@ -1,4 +1,5 @@
 import fs from 'fs';
+import path from 'path';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -30,8 +31,7 @@ function classifyComplexity(sql: string): SQLQuery['complexity'] {
 
 // ─── SQL File Parser ──────────────────────────────────────────────────────────
 
-const SQL_FILE_PATH =
-  'E:\\Projects\\Customer Shopping Behavior (Analytics Project #1)\\Customer_Shopping_Behavior_Dashboard\\postgre database.sql';
+const SQL_FILE_PATH = path.join(process.cwd(), 'data', 'postgre database.sql');
 
 export function parseSQLQueries(): SQLQuery[] {
   const content = fs.readFileSync(SQL_FILE_PATH, 'utf-8');
