@@ -92,13 +92,14 @@ export default function InsightsPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-4">
       {/* Section Header */}
-      <div className="mb-6 flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-600/20 text-violet-400">
+      <div className="card animate-fade-in-up mb-2 flex items-center gap-4 p-5">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F0C040] text-[#1A1A1A]">
           <Lightbulb size={20} />
         </div>
         <div>
-          <h2 className="text-lg font-bold text-white">10 Key Analytical Insights</h2>
-          <p className="text-xs text-slate-400">All answers computed directly from 3,900 customer records</p>
+          <p className="text-[10px] font-bold uppercase tracking-widest text-[#9CA3AF]">Data-Backed Answers</p>
+          <h1 className="text-lg font-black text-[#1A1A1A]">10 Key Analytical Insights</h1>
+          <p className="text-xs text-[#9CA3AF]">All answers computed directly from 3,900 customer records</p>
         </div>
       </div>
 

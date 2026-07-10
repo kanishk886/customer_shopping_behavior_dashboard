@@ -19,16 +19,16 @@ const CustomTooltip = ({ active, payload, label }: any) => {
   if (active && payload && payload.length) {
     const d = payload[0].payload as AgeGroupData;
     return (
-      <div className="rounded-xl border border-white/10 bg-[#111b33] px-3 py-2 shadow-xl text-xs">
-        <p className="mb-1 font-semibold text-slate-200">Age Group: {label}</p>
-        <p className="text-slate-400">
-          Customers: <span className="text-white font-medium">{d.count.toLocaleString()}</span>
+      <div className="rounded-xl border border-black/8 bg-white px-3 py-2 shadow-xl text-xs">
+        <p className="mb-1 font-semibold text-[#1A1A1A]">Age Group: {label}</p>
+        <p className="text-[#6B6B6B]">
+          Customers: <span className="text-[#1A1A1A] font-medium">{d.count.toLocaleString()}</span>
         </p>
-        <p className="text-slate-400">
-          Avg Spend: <span className="text-white font-medium">${d.avgSpend}</span>
+        <p className="text-[#6B6B6B]">
+          Avg Spend: <span className="text-[#1A1A1A] font-medium">${d.avgSpend}</span>
         </p>
-        <p className="text-slate-400">
-          Revenue: <span className="text-white font-medium">${d.revenue.toLocaleString()}</span>
+        <p className="text-[#6B6B6B]">
+          Revenue: <span className="text-[#1A1A1A] font-medium">${d.revenue.toLocaleString()}</span>
         </p>
       </div>
     );
@@ -53,15 +53,15 @@ export default function PurchaseFrequencyAge({ data }: Props) {
           margin={{ top: 5, right: 10, left: -10, bottom: 5 }}
           barSize={42}
         >
-          <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" vertical={false} />
+          <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.06)" vertical={false} />
           <XAxis
             dataKey="group"
-            tick={{ fill: '#64748b', fontSize: 11 }}
+            tick={{ fill: '#9CA3AF', fontSize: 11 }}
             axisLine={false}
             tickLine={false}
           />
           <YAxis
-            tick={{ fill: '#64748b', fontSize: 10 }}
+            tick={{ fill: '#9CA3AF', fontSize: 10 }}
             axisLine={false}
             tickLine={false}
             label={{
@@ -72,8 +72,8 @@ export default function PurchaseFrequencyAge({ data }: Props) {
               style: { fill: '#475569', fontSize: 10 },
             }}
           />
-          <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(255,255,255,0.03)' }} />
-          <Bar dataKey="count" radius={[6, 6, 0, 0]} label={{ position: 'top', fill: '#64748b', fontSize: 10 }}>
+          <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(0,0,0,0.04)' }} />
+          <Bar dataKey="count" radius={[6, 6, 0, 0]} label={{ position: 'top', fill: '#9CA3AF', fontSize: 10 }}>
             {data.map((_, index) => (
               <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
             ))}

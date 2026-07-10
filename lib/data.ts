@@ -316,3 +316,31 @@ export function getInsightData(): InsightData {
     ratingPurchaseCorrelation: Math.round(correlation * 1000) / 1000,
   };
 }
+
+// ─── Compact Data for Client-Side Filtering ────────────────────────────────────
+// Minimal per-record shape sent to the browser for slicer-driven re-aggregation.
+
+export interface CompactRecord {
+  cat:    string;  // category
+  sea:    string;  // season
+  gen:    string;  // gender
+  amt:    number;  // purchaseAmount
+  age:    number;  // age
+  sub:    boolean; // subscriptionStatus === 'Yes'
+  prev:   number;  // previousPurchases
+  rating: number;  // reviewRating
+}
+
+export function getRawCompactData(): CompactRecord[] {
+  return getCustomers().map((c) => ({
+    cat:    c.category,
+    sea:    c.season,
+    gen:    c.gender,
+    amt:    c.purchaseAmount,
+    age:    c.age,
+    sub:    c.subscriptionStatus === 'Yes',
+    prev:   c.previousPurchases,
+    rating: isNaN(c.reviewRating) ? 0 : c.reviewRating,
+  }));
+}
+

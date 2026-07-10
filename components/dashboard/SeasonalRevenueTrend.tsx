@@ -18,13 +18,13 @@ import { SeasonRevenue } from '@/lib/data';
 const CustomTooltip = ({ active, payload, label }: any) => {
   if (active && payload && payload.length) {
     return (
-      <div className="rounded-xl border border-white/10 bg-[#111b33] px-3 py-2 shadow-xl text-xs">
-        <p className="mb-1 font-semibold text-slate-200">{label}</p>
-        <p className="text-slate-400">
-          Revenue: <span className="text-white font-medium">${payload[0].value.toLocaleString()}</span>
+      <div className="rounded-xl border border-black/8 bg-white px-3 py-2 shadow-xl text-xs">
+        <p className="mb-1 font-semibold text-[#1A1A1A]">{label}</p>
+        <p className="text-[#6B6B6B]">
+          Revenue: <span className="text-[#1A1A1A] font-medium">${payload[0].value.toLocaleString()}</span>
         </p>
-        <p className="text-slate-400">
-          Transactions: <span className="text-white font-medium">{payload[0].payload.transactions.toLocaleString()}</span>
+        <p className="text-[#6B6B6B]">
+          Transactions: <span className="text-[#1A1A1A] font-medium">{payload[0].payload.transactions.toLocaleString()}</span>
         </p>
       </div>
     );
@@ -51,15 +51,15 @@ export default function SeasonalRevenueTrend({ data }: Props) {
               <stop offset="95%" stopColor="#7c3aed" stopOpacity={0} />
             </linearGradient>
           </defs>
-          <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" vertical={false} />
+          <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.06)" vertical={false} />
           <XAxis
             dataKey="season"
-            tick={{ fill: '#64748b', fontSize: 11 }}
+            tick={{ fill: '#9CA3AF', fontSize: 11 }}
             axisLine={false}
             tickLine={false}
           />
           <YAxis
-            tick={{ fill: '#64748b', fontSize: 10 }}
+            tick={{ fill: '#9CA3AF', fontSize: 10 }}
             axisLine={false}
             tickLine={false}
             tickFormatter={(v) => `$${(v / 1000).toFixed(0)}k`}
@@ -71,7 +71,7 @@ export default function SeasonalRevenueTrend({ data }: Props) {
             stroke="#7c3aed"
             strokeWidth={2.5}
             fill="url(#revenueGradient)"
-            dot={{ fill: '#7c3aed', r: 4, strokeWidth: 2, stroke: '#0d1425' }}
+            dot={{ fill: '#7c3aed', r: 4, strokeWidth: 2, stroke: '#FFFFFF' }}
             activeDot={{ r: 6, fill: '#a78bfa', stroke: '#7c3aed', strokeWidth: 2 }}
           />
         </AreaChart>

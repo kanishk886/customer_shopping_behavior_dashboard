@@ -39,13 +39,13 @@ const CustomTooltip = ({ active, payload }: any) => {
   if (active && payload && payload.length) {
     const d = payload[0].payload;
     return (
-      <div className="rounded-xl border border-white/10 bg-[#111b33] px-3 py-2 shadow-xl text-xs">
-        <p className="mb-1 font-semibold text-slate-200">{d.season}</p>
-        <p className="text-slate-400">
-          Revenue: <span className="text-white font-medium">${d.revenue.toLocaleString()}</span>
+      <div className="rounded-xl border border-black/8 bg-white px-3 py-2 shadow-xl text-xs">
+        <p className="mb-1 font-semibold text-[#1A1A1A]">{d.season}</p>
+        <p className="text-[#6B6B6B]">
+          Revenue: <span className="text-[#1A1A1A] font-medium">${d.revenue.toLocaleString()}</span>
         </p>
-        <p className="text-slate-400">
-          Transactions: <span className="text-white font-medium">{d.transactions}</span>
+        <p className="text-[#6B6B6B]">
+          Transactions: <span className="text-[#1A1A1A] font-medium">{d.transactions}</span>
         </p>
       </div>
     );
@@ -91,7 +91,7 @@ export default function RevenueBySeasonPie({ data }: Props) {
           <Legend
             iconType="circle"
             iconSize={8}
-            wrapperStyle={{ fontSize: 11, color: '#94a3b8' }}
+            wrapperStyle={{ fontSize: 11, color: '#6B6B6B' }}
           />
         </PieChart>
       </ResponsiveContainer>
